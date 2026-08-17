@@ -112,7 +112,10 @@
 
   /* ============ HERO / BOARDING PASS HEADER ============ */
   .hero{
-    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    background:
+      radial-gradient(circle at 78% 12%, rgba(221,162,60,.11), transparent 30%),
+      radial-gradient(circle at 15% 92%, rgba(15,106,92,.13), transparent 32%),
+      linear-gradient(145deg, #182b4b 0%, var(--navy) 46%, var(--navy-deep) 100%);
     color:var(--white);
     padding:56px 0 0;
     position:relative;
@@ -120,12 +123,44 @@
   }
   .hero::after{
     content:"";
-    position:absolute; inset:0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1px);
-    background-size: 22px 22px;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.9;
+    background:
+      radial-gradient(ellipse 520px 300px at 82% 18%, rgba(221,162,60,.16), transparent 68%),
+      radial-gradient(ellipse 460px 340px at 18% 82%, rgba(15,106,92,.20), transparent 70%),
+      linear-gradient(125deg, rgba(255,255,255,.035), transparent 42%, rgba(255,255,255,.02));
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    width:420px;
+    height:420px;
+    right:-170px;
+    top:80px;
+    border:1px solid rgba(221,162,60,.18);
+    border-radius:50%;
+    box-shadow:
+      0 0 0 42px rgba(221,162,60,.035),
+      0 0 0 84px rgba(221,162,60,.025);
     pointer-events:none;
   }
-  .hero-inner{position:relative; z-index:1;}
+.hero-inner{
+    position:relative;
+    z-index:1;
+  }
+  .hero-top > div:first-child{
+    max-width:760px;
+  }
+  .hero h1{
+    text-shadow:0 10px 30px rgba(0,0,0,.20);
+  }
+  .hero-role{
+    display:inline-block;
+    padding-top:8px;
+    border-top:1px solid rgba(221,162,60,.45);
+  }
   .hero-top{
     display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap;
     padding-bottom:36px;
@@ -328,6 +363,56 @@
     padding:7px 12px;
   }
   .back-top:hover{color:var(--gold-bright); border-color:var(--gold-bright);}
+
+
+  /* Premium visual refresh */
+  main.wrap{
+    position:relative;
+  }
+  main.wrap::before{
+    content:"";
+    position:absolute;
+    top:70px;
+    right:-180px;
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(15,106,92,.08), transparent 68%);
+    pointer-events:none;
+    z-index:-1;
+  }
+  .section-head h2{
+    color:var(--navy);
+  }
+  .about-block,
+  .ledger,
+  .ticket,
+  .punch-list,
+  .edu-card{
+    box-shadow:0 10px 30px rgba(18,33,61,.055);
+  }
+  .about-block{
+    border-left:4px solid var(--gold);
+  }
+  .ticket-stub{
+    background:
+      radial-gradient(circle at 85% 12%, rgba(221,162,60,.12), transparent 32%),
+      linear-gradient(160deg,#142947 0%,var(--navy-deep) 100%);
+  }
+  .edu-card{
+    position:relative;
+    overflow:hidden;
+  }
+  .edu-card::after{
+    content:"";
+    position:absolute;
+    width:90px;
+    height:90px;
+    right:-35px;
+    bottom:-35px;
+    border:1px solid rgba(192,136,41,.18);
+    border-radius:50%;
+  }
 
   /* ============ RESPONSIVE POLISH ============ */
   :root{
