@@ -21,7 +21,7 @@
     --max:1120px;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;scroll-padding-top:74px;}
   body{
     margin:0;
     background:var(--paper);
@@ -328,6 +328,138 @@
     padding:7px 12px;
   }
   .back-top:hover{color:var(--gold-bright); border-color:var(--gold-bright);}
+
+  /* ============ RESPONSIVE POLISH ============ */
+  :root{
+    --shadow-sm:0 8px 24px rgba(10,21,38,.06);
+    --shadow-md:0 18px 50px rgba(10,21,38,.10);
+  }
+
+  body{overflow-x:hidden;}
+  .topnav-inner{min-height:62px;}
+  .topnav-brand{display:inline-flex;align-items:center;}
+  .hero{isolation:isolate;}
+  .hero-top{min-height:210px;}
+  .about-block,.ledger,.ticket,.punch-list,.edu-card{
+    box-shadow:var(--shadow-sm);
+  }
+  .ticket{
+    border-radius:6px;
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .ticket:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-md);
+  }
+  .about-block{border-radius:6px;}
+  .ledger{border-radius:6px;overflow:hidden;}
+  .edu-card{border-radius:6px;}
+  .punch-list{border-radius:6px;overflow:hidden;}
+  .cta-btn,.navbtn,.back-top{min-height:40px;}
+  .nav-toggle{font-size:18px;line-height:1;}
+
+  @media (max-width: 1100px){
+    .wrap{padding-left:24px;padding-right:24px;}
+    .topnav-inner{padding-left:24px;padding-right:24px;}
+    .topnav-links{gap:15px;}
+    .topnav-actions .navbtn{padding-left:10px;padding-right:10px;}
+  }
+
+  @media (max-width: 860px){
+    .topnav-inner{position:relative;gap:12px;}
+    .topnav-actions{margin-left:auto;}
+    .topnav-actions .navbtn{display:none;}
+    .nav-toggle{display:inline-flex;order:4;}
+    .topnav-links.open{padding-left:24px;padding-right:24px;}
+    .hero{padding-top:42px;}
+    .hero-top{padding-bottom:30px;}
+    .hero h1{font-size:clamp(38px,9vw,52px);}
+    .hero-role{font-size:16px;max-width:520px;}
+    section{padding:54px 0;}
+  }
+
+  @media (max-width: 760px){
+    .wrap{padding-left:18px;padding-right:18px;}
+    .topnav-inner{padding:10px 18px;}
+    .topnav-links.open{padding-left:18px;padding-right:18px;}
+    .hero{padding-top:34px;}
+    .hero-top{min-height:0;gap:18px;}
+    .hero h1{font-size:clamp(36px,11vw,48px);line-height:1.02;}
+    .hero-role{line-height:1.4;}
+    .hero-loc{font-size:12px;}
+    .cta-row{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px;}
+    .cta-btn{width:100%;justify-content:center;padding:12px 16px;}
+    .meta-row{grid-template-columns:1fr 1fr;gap:0;padding:20px 0 24px;}
+    .meta-cell{padding:14px 12px 14px 0;border-right:1px solid rgba(255,255,255,.14);}
+    .meta-cell:nth-child(2n){padding-left:12px;}
+    .meta-cell:nth-child(n+3){border-top:1px solid rgba(255,255,255,.10);}
+    .meta-cell:nth-child(3){border-right:1px solid rgba(255,255,255,.14);}
+    .meta-value{font-size:14px;line-height:1.35;}
+    .headline-stats{grid-template-columns:1fr;}
+    .hstat{padding:20px 0;display:grid;grid-template-columns:82px 1fr;align-items:center;gap:12px;}
+    .hstat .num{font-size:30px;}
+    .hstat .lbl{margin-top:0;line-height:1.35;}
+    .section-head{margin-bottom:22px;gap:10px;flex-wrap:wrap;}
+    .section-head h2{font-size:22px;}
+    .section-head .rule{order:3;flex-basis:100%;margin-top:2px;}
+    .section-head .eyebrow{font-size:10px;margin-left:auto;}
+    .about-block{padding:22px 20px;font-size:15.5px;line-height:1.65;}
+    .ledger{display:block;}
+    .ledger tbody,.ledger tr{display:block;}
+    .ledger tr{padding:0;}
+    .ledger td{display:block;width:auto !important;border-right:0 !important;padding:14px 18px;}
+    .ledger td:first-child{
+      padding-bottom:6px;
+      border-bottom:0;
+      font-size:11px;
+      letter-spacing:.08em;
+    }
+    .ledger td:last-child{padding-top:0;padding-bottom:16px;font-size:14px;line-height:1.55;}
+    .ticket{grid-template-columns:1fr;margin-bottom:22px;}
+    .ticket-main{padding:22px 20px;}
+    .ticket-top{display:block;margin-bottom:15px;padding-bottom:14px;}
+    .ticket-org{text-align:left;margin-top:10px;font-size:11px;}
+    .ticket-title{font-size:19px;line-height:1.25;}
+    .field{margin-bottom:13px;}
+    .field p{font-size:14px;line-height:1.6;}
+    .ticket-stub{padding:18px 20px;gap:16px;}
+    .stub-label{width:100%;margin-bottom:0;}
+    .stub-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;width:100%;}
+    .stub-metric .num{font-size:23px;}
+    .stub-metric .lbl{font-size:11px;line-height:1.35;}
+    .barcode{width:100%;margin-top:2px;}
+    .punch-list li{padding:15px 17px;gap:12px;font-size:14px;line-height:1.55;}
+    .track{margin-left:4px;}
+    .track-item{padding-left:22px;padding-bottom:26px;}
+    .track-role{font-size:16px;line-height:1.35;}
+    .track-meta{font-size:11px;}
+    .track-desc{font-size:14px;line-height:1.55;}
+    .edu-grid{gap:14px;}
+    .edu-card{padding:20px;}
+    footer{padding-top:34px;}
+    .footer-top{display:grid;grid-template-columns:1fr;gap:26px;}
+    .footer-cta-row{display:grid;grid-template-columns:1fr;gap:9px;}
+    .footer-row{align-items:flex-start;flex-direction:column;}
+    .back-top{align-self:flex-start;}
+  }
+
+  @media (max-width: 420px){
+    .hero h1{font-size:36px;}
+    .meta-row{grid-template-columns:1fr;}
+    .meta-cell,.meta-cell:nth-child(2n){border-right:0;padding-left:0;padding-right:0;}
+    .meta-cell:nth-child(n+2){border-top:1px solid rgba(255,255,255,.10);}
+    .meta-value{font-size:15px;}
+    .hstat{grid-template-columns:76px 1fr;}
+    .stub-metrics{grid-template-columns:1fr 1fr;}
+    .ticket-main{padding:20px 17px;}
+    .ticket-stub{padding:17px;}
+  }
+
+  @media (hover:none){
+    .ticket:hover{transform:none;box-shadow:var(--shadow-sm);}
+  }
+
 </style>
 </head>
 <body>
@@ -347,7 +479,7 @@
       <a class="navbtn" href="tel:+919988766554">Call</a>
       <a class="navbtn" href="mailto:rohan.mehta.product@email.com">Email</a>
       <a class="navbtn primary" href="https://linkedin.com/in/rohanmehta-po" target="_blank" rel="noopener">LinkedIn</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="topnavLinks">☰</button>
     </div>
   </div>
 </nav>
@@ -675,17 +807,35 @@
 </footer>
 
 <script>
-  document.getElementById('navToggle').addEventListener('click', function(){
+  (function(){
+    var toggle = document.getElementById('navToggle');
     var links = document.getElementById('topnavLinks');
-    var isOpen = links.classList.toggle('open');
-    this.setAttribute('aria-expanded', isOpen);
-  });
-  document.querySelectorAll('.topnav-links a').forEach(function(a){
-    a.addEventListener('click', function(){
-      document.getElementById('topnavLinks').classList.remove('open');
-      document.getElementById('navToggle').setAttribute('aria-expanded','false');
+    if(!toggle || !links) return;
+
+    function closeMenu(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','Open navigation menu');
+    }
+
+    toggle.addEventListener('click', function(){
+      var isOpen = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
-  });
+
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', function(e){
+      if(window.innerWidth <= 860 && !e.target.closest('.topnav-inner')) closeMenu();
+    });
+
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 860) closeMenu();
+    });
+  })();
 </script>
 
 </body>
